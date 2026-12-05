@@ -16,6 +16,7 @@ obsidian
 opencode
 starship
 steam
+tailscale
 ttf-hack-nerd
 ttf-jetbrains-mono-nerd
 zoxide
@@ -27,4 +28,5 @@ carapace-bin
 docker-desktop
 intellij-idea-ultimate-edition
 workmux-bin
+wispr-flow-appimage
 
