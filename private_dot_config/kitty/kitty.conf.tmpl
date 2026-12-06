@@ -16,7 +16,9 @@ mouse_hide_wait   2.0
 enabled_layouts  Tall, *
 
 # windows
+{{- if eq .chezmoi.os "darwin" }}
 hide_window_decorations     titlebar-only
+{{ end }}
 window_margin_width         2
 window_padding_width        4
 single_window_margin_width  2
@@ -38,3 +40,10 @@ map ctrl+shift+h      neighboring_window left
 map ctrl+shift+l      neighboring_window right
 map ctrl+shift+j      neighboring_window down
 map ctrl+shift+k      neighboring_window up
+
+# Ctrl+Tab / Ctrl+Shift+Tab switch OpenCode session tabs.
+# Kitty claims these by default (next_tab/previous_tab), and even when unmapped
+# it degrades Ctrl+Tab to a plain Tab due to the keyboard protocol's Tab
+# exception. Translate them to the bindings OpenCode already recognizes.
+map ctrl+tab          send_key alt+down
+map ctrl+shift+tab    send_key alt+up
