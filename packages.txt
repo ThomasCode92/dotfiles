@@ -4,6 +4,7 @@
 
 [pacman]
 act
+arp-scan
 atuin
 bat
 eza
@@ -19,6 +20,7 @@ steam
 tailscale
 ttf-hack-nerd
 ttf-jetbrains-mono-nerd
+wl-clipboard
 zoxide
 
 [yay]
@@ -27,6 +29,6 @@ beeper-bin
 carapace-bin
 docker-desktop
 intellij-idea-ultimate-edition
-workmux-bin
 wispr-flow-appimage
+workmux-bin
 
