@@ -1,6 +1,6 @@
 ---
 name: draft-commit-message
-description:
+description: >-
   Draft a Conventional Commit title and body from staged Git changes when asked
   to prepare a commit message.
 ---
@@ -24,8 +24,8 @@ that reflects the change and a scope matching the affected tool or platform,
 such as `nvim`, `fish`, or `linux`. Use a short, imperative summary.
 
 Separate the title from the body with a blank line. Explain what changed and
-why, including platform differences when relevant. Describe only behavior
-supported by the diff; do not invent motivation or validation results.
+why. Describe only behavior supported by the diff; do not invent motivation or
+validation results.
 
 ## Output
 
