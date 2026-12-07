@@ -17,6 +17,22 @@
         "headers": {
           "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
         }
+      },
+      "excalidraw": {
+        "type": "remote",
+        "url": "https://mcp.excalidraw.com",
+        "disabled": true
+      },
+      "obsidian": {
+        "type": "local",
+        "command": ["npx", "-y", "@zethictech/obsidian-mcp"],
+        "environment": {
+          "OBSIDIAN_VAULT": "obsidian-vault"
+        }
+      },
+      "pdf-mcp": {
+        "type": "local",
+        "command": ["pdf-mcp"]
       }
     }
   }

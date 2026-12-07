@@ -20,6 +20,7 @@ steam
 tailscale
 ttf-hack-nerd
 ttf-jetbrains-mono-nerd
+uv
 wl-clipboard
 zoxide
 

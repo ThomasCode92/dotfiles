@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+
+# Install uv, if not installed already
+if ! command -v uv >/dev/null 2>&1; then
+  echo "📥 Installing uv"
+  {{ if eq .chezmoi.os "darwin" }}
+  brew install uv
+  {{ else if eq .chezmoi.os "linux" }}
+  sudo pacman -S --needed --noconfirm uv
+  {{ else }}
+  echo "❌ Unsupported OS: {{ .chezmoi.os }}. Please install uv manually."
+  exit 1
+  {{ end }}
+
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "❌ uv installation failed."
+    exit 1
+  fi
+  echo "✅ uv installed successfully"
+fi
+
+# Install pdf-mcp, if not installed already
+if uv tool list | grep -q '^pdf-mcp\b'; then
+  echo "⏭️  pdf-mcp already installed, installation skipped"
+else
+  echo "📦 Installing pdf-mcp..."
+  uv tool install pdf-mcp
+  echo "✅ pdf-mcp installed successfully"
+fi
