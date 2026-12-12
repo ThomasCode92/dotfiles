@@ -11,6 +11,7 @@ eza
 fish
 kitty
 lazygit
+libreoffice-still
 neovim
 nmap
 obsidian
