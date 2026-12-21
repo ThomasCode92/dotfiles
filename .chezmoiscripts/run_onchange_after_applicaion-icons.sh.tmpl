@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Re-run when an SVG or the generic installer changes.
+# obsidian.svg hash: {{ include "assets/icons/obsidian.svg" | sha256sum }}
+# docker-desktop.svg hash: {{ include "assets/icons/docker-desktop.svg" | sha256sum }}
+# install-icon.sh hash: {{ include "scripts/executable_install-icon.sh" | sha256sum }}
+
+readonly source_dir={{ .chezmoi.sourceDir | quote }}
+readonly installer="$source_dir/scripts/executable_install-icon.sh"
+
+bash "$installer" "$source_dir/assets/icons/obsidian.svg" obsidian md.obsidian.Obsidian
+bash "$installer" "$source_dir/assets/icons/docker-desktop.svg" docker-desktop
+
+systemctl --user restart plasma-plasmashell.service

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Docker Desktop
+Comment=Docker Desktop for Linux
+Exec=/opt/docker-desktop/bin/docker-desktop
+Icon=docker-desktop
+Type=Application
+Keywords=container;docker;
+Categories=Development;
