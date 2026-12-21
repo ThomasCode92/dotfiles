@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly source_dir={{ .chezmoi.sourceDir | quote }}
+readonly asset="$source_dir/assets/wallpaper.jpeg"
+readonly wallpaper="$HOME/Pictures/Wallpapers/wallpaper.jpeg"
+
+if [[ ! -f "$asset" ]]; then
+  echo "❌ Wallpaper asset not found: $asset" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$wallpaper")"
+install -m 0644 "$asset" "$wallpaper"
+
+{{ if eq .chezmoi.os "linux" }}
+case "${XDG_CURRENT_DESKTOP:-}" in
+  *[Kk][Dd][Ee]* | *[Pp][Ll][Aa][Ss][Mm][Aa]*)
+    if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+      plasma-apply-wallpaperimage "$wallpaper"
+      echo "✅ KDE wallpaper applied"
+    else
+      echo "⚠️ plasma-apply-wallpaperimage not found; skipping KDE wallpaper" >&2
+    fi
+    ;;
+  *)
+    echo "ℹ️ Current desktop (${XDG_CURRENT_DESKTOP:-unknown}) is not KDE Plasma; skipping wallpaper" >&2
+    ;;
+esac
+{{ else if eq .chezmoi.os "darwin" }}
+if command -v osascript >/dev/null 2>&1; then
+  osascript -e "tell application \"System Events\" to set picture of every desktop to \"$wallpaper\""
+  echo "✅ macOS wallpaper applied"
+else
+  echo "⚠️ osascript not found; skipping macOS wallpaper" >&2
+fi
+{{ else }}
+echo "ℹ️ Unsupported OS ({{ .chezmoi.os }}); skipping wallpaper" >&2
+{{ end }}

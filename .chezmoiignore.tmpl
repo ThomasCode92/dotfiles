@@ -1,19 +1,20 @@
-README.md
-cspell.json
-
-# opencode
-opencode.json
+# Files
 AGENTS.md
+cspell.json
+opencode.json
+README.md
 
-# docs
+
+# Directories
+assets/
 docs/
 
 # Ignore macOS-specific files on other operating systems
 {{ if ne .chezmoi.os "darwin" }}
 ## Scripts
-bootstrap-macos.sh
 .chezmoiscripts/00-brew-bundle.sh
 .chezmoiscripts/sbarlua.sh
+bootstrap-macos.sh
 
 ## Config
 .config/aerospace
@@ -35,13 +36,14 @@ bootstrap-macos.sh
 # Ignore Linux specific files on other operating systems
 {{ if ne .chezmoi.os "linux" }}
 ## Scripts
-bootstrap-arch.sh
 .chezmoiscripts/00-packages.sh
+.chezmoiscripts/run_once_catppuccin-kde.sh
 .chezmoiscripts/sdkman.sh
+bootstrap-arch.sh
 
 ## Config
-packages.txt
 gnome_extensions.txt
+packages.txt
 
 ## Kanata
 .config/kanata/kanata.service
