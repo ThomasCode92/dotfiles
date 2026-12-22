@@ -21,14 +21,14 @@ echo "✅ Kanata user service configured"
 
 {{ else if eq .chezmoi.os "darwin" }}
 
-# DriverKit 6.2.0 matches Kanata 1.12; upgrade them together.
+# DriverKit 8.0.0 matches Kanata 1.13; upgrade them together.
 echo "📥 Installing standalone Karabiner driver"
 work_dir=$(mktemp -d)
 driver_pkg="$work_dir/driver.pkg"
 trap 'rm -f "$driver_pkg"; rmdir "$work_dir"' EXIT
 curl -fL --retry 3 -o "$driver_pkg" \
-  https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v6.2.0/Karabiner-DriverKit-VirtualHIDDevice-6.2.0.pkg
-printf '%s  %s\n' "9e8c46239f0748161241e42444857901224e5c82f5b58a1731df4c70bf0736a8" "$driver_pkg" | shasum -a 256 -c -
+  https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v8.0.0/Karabiner-DriverKit-VirtualHIDDevice-8.0.0.pkg
+printf '%s  %s\n' "0d412ea49613b70a981d816461dc3019b84a9659fde0a156939697283a61a7ac" "$driver_pkg" | shasum -a 256 -c -
 sudo installer -pkg "$driver_pkg" -target /
 sudo /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager forceActivate
 
@@ -42,6 +42,8 @@ for label in org.pqrs.Karabiner-VirtualHIDDevice-Daemon com.my.kanata; do
   sudo launchctl enable "system/$label"
   if ! sudo launchctl print "system/$label" >/dev/null 2>&1; then
     sudo launchctl bootstrap system "/Library/LaunchDaemons/$label.plist"
+  else
+    sudo launchctl kickstart -k "system/$label"
   fi
 done
 

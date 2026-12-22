@@ -2,8 +2,8 @@
 
 ## 🍎 Installation and Background Services on MacOS
 
-Kanata comes from the Brewfile; the hook installs DriverKit v6.2.0 and boot
-services. Keep the driver version compatible with Kanata (currently 1.12.0).
+Kanata comes from the Brewfile; the hook installs DriverKit v8.0.0 and boot
+services. Keep the driver version compatible with Kanata (currently 1.13.0).
 
 ```sh
 chezmoi apply --exclude scripts "$HOME/.config/kanata"
